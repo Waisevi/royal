@@ -87,7 +87,9 @@ export default function RootLayout({
         <LayoutClientsLazy />
         <ModalProvider>
           <Navigation />
-          {children}
+          <div className="main-offset-below-header">
+            {children}
+          </div>
           <BookingModalLazy />
         </ModalProvider>
       </body>

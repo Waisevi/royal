@@ -51,7 +51,7 @@ export default function Hero() {
                 <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:40px_40px]"></div>
             </div>
 
-            <div className="relative z-10 w-full max-w-6xl lg:max-w-7xl mx-auto px-4 sm:px-6 lg:px-6 xl:px-8 2xl:px-12 pt-44 sm:pt-24 pb-24 min-h-full flex flex-col lg:grid lg:grid-cols-[1fr,280px] xl:grid-cols-[1fr,300px] 2xl:grid-cols-[1fr,340px] lg:gap-x-8 xl:gap-x-10 2xl:gap-x-16 lg:gap-y-4 lg:items-center">
+            <div className="relative z-10 w-full max-w-6xl lg:max-w-7xl mx-auto px-4 sm:px-6 lg:px-6 xl:px-8 2xl:px-12 pt-6 sm:pt-24 pb-24 min-h-full flex flex-col lg:grid lg:grid-cols-[1fr,280px] xl:grid-cols-[1fr,300px] 2xl:grid-cols-[1fr,340px] lg:gap-x-8 xl:gap-x-10 2xl:gap-x-16 lg:gap-y-4 lg:items-center">
                 {/* 1) Текст + иконки — на мобке первый, на lg левая колонка (как раньше) */}
                 <div className="flex-1 text-left max-w-2xl xl:max-w-3xl min-w-0 lg:col-start-1 lg:row-start-1">
                     <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-extrabold text-white leading-[1.1] tracking-tight mb-5 lg:mb-6 drop-shadow-[0_2px_20px_rgba(0,0,0,0.5)]">
