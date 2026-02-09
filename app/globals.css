@@ -157,18 +157,10 @@ body {
   text-rendering: optimizeSpeed;
 }
 
-/* Fixed header: respect iOS safe area so it doesn't overlap Safari UI (e.g. address bar) */
-.nav-fixed-safe-top {
-  top: 0;
-  top: constant(safe-area-inset-top);
-  top: env(safe-area-inset-top);
-}
-
-/* Main content: offset below fixed header on mobile so content isn't covered */
+/* Main content: offset below fixed header on mobile (header uses top:0 + padding-top for safe area). */
 .main-offset-below-header {
   padding-top: 4.5rem;
-  padding-top: calc(constant(safe-area-inset-top) + 4.5rem);
-  padding-top: calc(env(safe-area-inset-top) + 4.5rem);
+  padding-top: calc(max(env(safe-area-inset-top), 0.5rem) + 4.5rem);
 }
 @media (min-width: 768px) {
   .main-offset-below-header {
