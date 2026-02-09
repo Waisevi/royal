@@ -1,0 +1,237 @@
+@import "tailwindcss";
+
+@theme {
+  --color-royal-950: #020617;
+  --color-royal-900: #0A1629;
+  --color-royal-800: #15233E;
+  --color-royal-700: #334155;
+  --color-royal-50: #F8FAFC;
+
+  --color-service-red: #DC2626;
+  --color-service-darkred: #B91C1C;
+
+  --font-sans: var(--font-inter);
+
+  --animate-fade-in: fadeIn 0.8s ease-out forwards;
+  --animate-fade-in-up: fadeInUp 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  --animate-fade-out: fadeOut 0.25s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  --animate-slide-up: slideUp 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  --animate-sweep: sweep 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeInUp {
+    0% {
+      opacity: 0;
+      transform: translateY(20px) scale(0.95);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes fadeOut {
+    0% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    100% {
+      opacity: 0;
+      transform: translateY(20px) scale(0.95);
+    }
+  }
+
+  @keyframes slideUp {
+    0% {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes sweep {
+    0% {
+      opacity: 0;
+      transform: translateY(-5px);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Typography: avoid single-word orphans in headings */
+h1, h2, h3, h4, h5, h6 {
+  text-wrap: balance;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Hero headline: gradient at end of phrase (dark bg) */
+.hero-gradient-text {
+  color: transparent;
+  background: linear-gradient(to right, rgb(255 255 255), rgb(226 232 240), rgb(148 163 184));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* Custom Utilities */
+.glass {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.glass-dark {
+  background: rgba(10, 22, 41, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Form styling fixes */
+input[type="checkbox"] {
+  accent-color: #DC2626;
+}
+
+/* Hide scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+/* Smooth Accordion */
+details>summary {
+  list-style: none;
+}
+
+details>summary::-webkit-details-marker {
+  display: none;
+}
+
+details[open] summary~* {
+  animation: sweep 0.2s ease-in-out;
+}
+
+html {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeSpeed;
+}
+
+/* Touch optimization for mobile */
+.touch-manipulation {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Smooth scrolling for modals */
+@media (max-width: 768px) {
+  .overflow-y-auto {
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Performance optimizations */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Optimize animations - use GPU acceleration */
+.animate-fade-in,
+.animate-fade-in-up,
+.animate-fade-out,
+.animate-slide-up {
+  will-change: transform, opacity;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* Optimize transitions - use only transform and opacity */
+.transition-all {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 200ms;
+}
+
+.transition-colors {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 200ms;
+}
+
+.transition-shadow {
+  transition-property: box-shadow;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 200ms;
+}
+
+.transition-transform {
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 200ms;
+}
+
+/* Reduce layout shifts */
+img,
+video {
+  height: auto;
+  max-width: 100%;
+}
+
+/* Optimize backdrop filters */
+.glass,
+.glass-dark {
+  will-change: backdrop-filter;
+  transform: translateZ(0);
+}
+
+/* Mobile: prevent form controls from overflowing on narrow screens */
+@media (max-width: 480px) {
+  input,
+  select,
+  textarea {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}

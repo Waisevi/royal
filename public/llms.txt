@@ -1,0 +1,20 @@
+# Royal Appliance Services
+
+Professional appliance repair service in Orange County, CA.
+Licensed, bonded, and trusted.
+
+## Core Services
+- Refrigerator Repair (Sub-Zero, Viking, standard)
+- Washer & Dryer Repair
+- Oven & Range Repair
+- Dishwasher Repair
+
+## Contact
+- Phone: (949) 910-9931
+- Service Area: Irvine, Newport Beach, Huntington Beach, Anaheim, Mission Viejo
+
+## Navigation
+- /services: Full list of repair services
+- /pricing: Flat-rate pricing information
+- /contact: Booking and contact info
+- /about: Company certifications and standards
