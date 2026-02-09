@@ -157,6 +157,21 @@ body {
   text-rendering: optimizeSpeed;
 }
 
+/* Fill gap above nav on mobile: extend header background to top of viewport so Safari “gap” is same color. */
+@media (max-width: 767px) {
+  .nav-fill-gap-above::before {
+    content: '';
+    position: absolute;
+    top: -100vh;
+    left: 0;
+    right: 0;
+    height: 100vh;
+    background: var(--color-royal-950);
+    z-index: -1;
+    pointer-events: none;
+  }
+}
+
 /* Main content: offset below fixed header on mobile (header uses top:0 + padding-top for safe area). */
 .main-offset-below-header {
   padding-top: 4.5rem;

@@ -125,7 +125,7 @@ export default function Navigation() {
 
     return (
         <nav
-            className="fixed top-0 left-0 right-0 z-50 flex justify-center px-0 pt-[max(env(safe-area-inset-top),0.5rem)] md:pt-0 md:px-4 bg-royal-950 md:bg-transparent"
+            className="nav-fill-gap-above fixed top-0 left-0 right-0 z-50 flex justify-center px-0 pt-[max(env(safe-area-inset-top),0.5rem)] md:pt-0 md:px-4 bg-royal-950 md:bg-transparent"
             style={{ paddingLeft: "env(safe-area-inset-left)", paddingRight: "env(safe-area-inset-right)" }}
         >
             <div className="bg-royal-950 md:glass-dark rounded-none md:rounded-full px-4 md:px-6 py-3 flex items-center justify-between gap-2 sm:gap-4 shadow-2xl shadow-royal-950/20 max-w-6xl w-full min-w-0 relative">
